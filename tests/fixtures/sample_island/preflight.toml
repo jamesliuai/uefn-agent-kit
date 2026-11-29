@@ -1,0 +1,18 @@
+# The sample island's preflight settings (used by the tests; see examples/preflight.toml for every option).
+
+[devices.require]
+SeatCount = { value = 6, note = "one per seat" }
+
+[devices.count]
+sample_device = 1
+
+[verse.require]
+SampleTrace = false
+
+[project]
+max_players = 8
+max_party_size = { max = 8 }
+split_screen = false
+
+[listing]
+images = "Listing"

@@ -1,0 +1,81 @@
+# preflight.toml: settings for uefn-preflight.
+#
+# Put this file in your project folder (next to the .uefnproject file), or pass it with --config.
+# Every section and every key is optional; without a file the built-in defaults apply.
+# Unknown keys are an error, so a typo cannot quietly switch a check off.
+
+# --------------------------------------------------------------------------------------------------------------------
+# Saved devices: the Verse devices placed in the level (Content/__ExternalActors__).
+
+[devices]
+# A setting is a debug option when its name, the name of an editable it sits in (Debug:debug_config),
+# or that editable's class matches one of these patterns (case does not matter, * is a wildcard).
+# A debug option saved away from its Verse default is a FAIL.
+debug_names = ["debug*"]
+
+# Values a setting must hold in the saved level, whatever its Verse default is. Keys are setting names,
+# or paths into nested config classes ("Debug.SkipIntro"). A value can be a plain value, or a table with
+# value / min / max / one_of, plus severity ("fail", the default, or "warn") and a note for the report.
+[devices.require]
+SeatCount = { value = 8, note = "one per seat" }
+"Debug.SkipIntro" = false
+SpawnTestProps = { value = false, severity = "warn", note = "places test props around the arena" }
+
+# How many of a Verse device class the level should hold (a WARN when it differs, unless severity says otherwise).
+[devices.count]
+my_game_device = 1
+
+# --------------------------------------------------------------------------------------------------------------------
+# Verse source.
+
+# Declarations that must hold a value in the source: module constants (a trace switch), class fields
+# ("DebugStartRound", or "my_game_device.DebugStartRound"), or device setting paths ("Debug.SkipIntro").
+[verse.require]
+TraceInput = false
+DebugStartRound = 0
+
+# --------------------------------------------------------------------------------------------------------------------
+# The .uefnproject settings. Without expectations, the values are only reported.
+
+[project]
+max_players = 8                      # dataSets.matchmaking.maxPlayers
+max_party_size = { max = 8 }         # maxSocialPartySize
+split_screen = false                 # true when split screen is allowed (the file stores splitscreenDisabled)
+join_in_progress = true              # allowJoinInProgress
+# Also: min_players, max_team_count, max_team_size, squad_fill, queue_privacy, skill_based_matchmaking,
+# compatibility_version.
+
+# --------------------------------------------------------------------------------------------------------------------
+# Words in Verse string literals, the project title and description, and listing text.
+#
+# Entries: "word" (whole word), "word*" (starts with), "*word" (ends with), "*word*" (anywhere in a word).
+# Spaces, hyphens and underscores match any run of them or none ("v-buck*" matches vbucks and V-Bucks).
+# Prefixes: "case:" matches the case exactly, "rot13:" holds a ROT13-encoded entry (so your list of
+# banned words need not sit in plain text in the project), "re:" is a regular expression.
+#
+# Each list replaces the built-in one; the extra_ form adds to it.
+
+[text]
+extra_banned = ["rot13:cynprubyqre"]       # an example entry, ROT13 for "placeholder"
+extra_rewards = ["gems*"]
+extra_allow = ["moby dick", "pussy willow"]  # names and phrases that are not what they look like
+# banned_severity = "warn"                 # for trivia or answer data full of real names
+# include_comments = true                  # also scan comments for banned words (reviewers read the source)
+
+# --------------------------------------------------------------------------------------------------------------------
+# Listing images and text kept in the project.
+
+[listing]
+images = "Listing"     # folder, relative to the project: PNG and JPEG files directly inside it
+landscape = 2          # 1920x1080 thumbnails (with and without the island name)
+portrait = 2           # 1440x1920 thumbnails
+logo = 1               # 1440x608 island name logo, a PNG with transparency
+max_mb = 5             # size limit for each image
+text = ["docs/LISTING.md"]   # listing text drafts: banned and reward words here are a FAIL
+
+# --------------------------------------------------------------------------------------------------------------------
+# --live: the editor's MCP server.
+
+[live]
+url = "http://127.0.0.1:8000/mcp"
+timeout = 30           # seconds per editor call

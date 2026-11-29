@@ -1,0 +1,37 @@
+{
+	"fileVersion": 15,
+	"title": "Sample Island",
+	"description": "",
+	"keyArt": "Resources/Icon128.png",
+	"apiAccess": "Private",
+	"bindings":
+	{
+		"projectId": "00000000-0000-4000-8000-000000000000",
+		"projectVersePath": "/example/SampleIsland"
+	},
+	"compatibilityVersion": "43.11",
+	"plugins": [
+		{
+			"name": "00000000-0000-4000-8000-000000000001",
+			"bIsRoot": true,
+			"bIsPublic": false
+		}
+	],
+	"dataSets":
+	{
+		"matchmaking":
+		{
+			"maxPlayers": 8,
+			"maxTeamCount": 1,
+			"maxTeamSize": 1,
+			"maxSocialPartySize": 4,
+			"allowJoinInProgress": true,
+			"allowSquadFillOption": false,
+			"islandQueuePrivacy": "Public",
+			"minPlayers": 1,
+			"useSkillBasedMatchmaking": false,
+			"splitscreenDisabled": true,
+			"version": 1
+		}
+	}
+}
